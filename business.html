@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KICPA 경영학 기출선지 O/X</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eef0f4;
+      --text: #181a1f;
+      --text-muted: #5c6370;
+      --border: #dcdfe6;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222630;
+      --text: #e8eaed;
+      --text-muted: #9aa0a6;
+      --border: #2c313c;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.15);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+      flex: 1;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mode-btn:hover { border-color: var(--primary); }
+    .mode-btn strong { display: block; font-size: 0.96rem; }
+    .mode-btn small { color: var(--text-muted); font-size: 0.8rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+    .badge.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .statement {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.65;
+      min-height: 92px;
+      word-break: keep-all;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .feedback.bad { background: var(--bad-bg); border-color: var(--bad); }
+    .feedback.warn { background: var(--warn-bg); border-color: var(--warn); }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .action-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .action-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 1fr;
+      gap: 10px;
+    }
+
+    .ox-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 16px 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.06s ease;
+    }
+
+    .ox-btn:active { transform: scale(0.97); }
+    .ox-btn.o { background: #2563eb; }
+    .ox-btn.q { background: #d97706; font-size: 1rem; }
+    .ox-btn.x { background: #dc2626; }
+    .ox-btn.next {
+      grid-column: 1 / -1;
+      background: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.danger {
+      background: var(--bad);
+      color: #fff;
+    }
+
+    select, input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--text-muted); font-weight: 600; }
+
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .review-item:last-child { border-bottom: none; }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 0.85rem; }
+    .hint { font-size: 0.76rem; color: var(--text-muted); text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">KICPA 경영학 O/X</div>
+    <button class="icon-btn" id="themeToggle" type="button">라이트</button>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="study">학습하기</button>
+      <button class="tab-btn" data-tab="review">오답·? 보관함</button>
+      <button class="tab-btn" data-tab="data">데이터·백업</button>
+    </div>
+
+    <!-- 학습 탭 -->
+    <section id="tab-study">
+      <div id="homeView">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statDue">0</div>
+            <div class="stat-label">복습 대기(오답·?)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statDaily">0/30</div>
+            <div class="stat-label">오늘 신규 진행</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statMaster">0%</div>
+            <div class="stat-label">마스터 비율</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>출제 모드 선택</h2>
+          <div class="mode-list">
+            <button class="mode-btn" id="btnStartDaily" type="button">
+              <div>
+                <strong>오늘의 학습 (복습 우선 + 신규 최대 30개)</strong>
+                <small id="dailyDesc">복습 예정 오답·? 문제와 오늘 남은 신규 문제를 묶어 시작합니다.</small>
+              </div>
+              <span class="badge ok">추천</span>
+            </button>
+
+            <div class="card" style="margin:0; padding:12px; background:var(--surface-2); box-shadow:none;">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:8px;">챕터별 집중 모드</strong>
+              <div style="display:flex; gap:8px;">
+                <select id="chapterSelect"></select>
+                <button class="btn" id="btnStartChapter" type="button" style="white-space:nowrap;">시작</button>
+              </div>
+            </div>
+
+            <button class="mode-btn" id="btnStartReview" type="button">
+              <div>
+                <strong>오답·물음표(?) 집중 복습</strong>
+                <small>틀렸거나 '?'를 눌렀던 복습 대기 문제만 모아서 풉니다.</small>
+              </div>
+              <span class="badge warn" id="reviewCountBadge">0개</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>챕터별 현황</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>챕터</th>
+                  <th>문제 수</th>
+                  <th>정답률</th>
+                  <th>마스터</th>
+                </tr>
+              </thead>
+              <tbody id="chapterStatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 퀴즈 진행 화면 -->
+      <div id="quizView" class="hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="quizModeLabel">오늘의 학습</span>
+            <span id="quizCounter">1 / 30</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="quizProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="quiz-meta">
+            <span class="badge" id="qChapter">챕터</span>
+            <span class="badge" id="qSource">출처</span>
+            <span class="badge warn hidden" id="qTypeBadge">복습</span>
+          </div>
+          <div class="statement" id="qStatement"></div>
+
+          <div class="feedback hidden" id="qFeedback">
+            <div class="feedback-title">
+              <span id="qResultText">정답입니다!</span>
+              <span class="badge" id="qNextSchedule">다음 복습: 3일 뒤</span>
+            </div>
+            <div id="qExplanation"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn secondary" id="btnExitQuiz" type="button">홈으로 나가기</button>
+          <span class="hint" style="margin:0;">단축키: O/←, ?/↑, X/→, Space/Enter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오답·? 보관함 탭 -->
+    <section id="tab-review" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">복습 대기(오답·?) 문제</h2>
+          <select id="reviewFilter" style="width:auto; min-width:140px;"></select>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- 데이터·백업 탭 -->
+    <section id="tab-data" class="hidden">
+      <div class="card">
+        <h2>JSON 다중 업로드 (병합·덮어쓰기)</h2>
+        <p class="muted" style="margin-top:0;">
+          챕터별 JSON 파일(예: ch3.json ~ ch7.json)을 한 번에 여러 개 선택해 올릴 수 있습니다. 같은 <code>id</code>는 덮어쓰고 새 <code>id</code>는 추가됩니다.
+        </p>
+        <input type="file" id="jsonUploadInput" multiple accept=".json" />
+        <div id="uploadStatus" class="muted" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>학습 기록 백업 및 복원 (PC ↔ 스마트폰)</h2>
+        <p class="muted" style="margin-top:0;">
+          현재 저장된 모든 문제 데이터와 오답/복습 기록을 하나의 JSON 파일로 백업하거나 복원합니다.
+        </p>
+        <div class="btn-row">
+          <button class="btn" id="btnExportBackup" type="button">백업 파일 다운로드 (.json)</button>
+          <label class="btn secondary" style="display:inline-flex; align-items:center;">
+            백업 파일 복원
+            <input type="file" id="backupImportInput" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <div id="backupStatus" class="muted" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>저장된 데이터 관리</h2>
+        <p class="muted" id="dataSummary" style="margin-top:0;"></p>
+        <div class="btn-row">
+          <button class="btn secondary" id="btnResetProgress" type="button">학습 기록만 초기화</button>
+          <button class="btn danger" id="btnResetAll" type="button">전체 데이터 초기화</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 모바일 엄지 터치 하단 액션 바 -->
+  <div class="action-dock hidden" id="quizDock">
+    <div class="action-inner" id="answerButtons">
+      <button class="ox-btn o" id="btnO" type="button">O</button>
+      <button class="ox-btn q" id="btnQ" type="button">? 모름</button>
+      <button class="ox-btn x" id="btnX" type="button">X</button>
+    </div>
+    <div class="action-inner hidden" id="nextButtonWrap">
+      <button class="ox-btn next" id="btnNext" type="button">다음 문제 (Space / Enter)</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kicpa_mgmt_ox_v1";
+    const DAILY_NEW_LIMIT = 30;
+
+    const SAMPLE_QUESTIONS = [];
+
+    // 상태 관리
+    let state = loadState();
+    let sessionQueue = [];
+    let sessionIndex = 0;
+    let sessionAnswered = false;
+    let currentModeName = "오늘의 학습";
+
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function addDaysStr(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function defaultState() {
+      return {
+        theme: "dark",
+        questions: [...SAMPLE_QUESTIONS],
+        progress: {}, // { [id]: { streak, attempts, correct, lastResult, nextReviewDate, mastered } }
+        daily: { date: todayStr(), newDoneIds: [] }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.questions || !Array.isArray(parsed.questions)) parsed.questions = [...SAMPLE_QUESTIONS];
+        if (!parsed.progress) parsed.progress = {};
+        if (!parsed.daily || parsed.daily.date !== todayStr()) {
+          parsed.daily = { date: todayStr(), newDoneIds: [] };
+        }
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      if (state.daily.date !== todayStr()) {
+        state.daily = { date: todayStr(), newDoneIds: [] };
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme || "dark");
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "라이트" : "다크";
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getDueQuestions() {
+      const t = todayStr();
+      return state.questions.filter(q => {
+        const p = state.progress[q.id];
+        return p && !p.mastered && p.nextReviewDate && p.nextReviewDate <= t;
+      });
+    }
+
+    function getChapters() {
+      return [...new Set(state.questions.map(q => q.chapter || "미분류"))].sort();
+    }
+
+    function renderAll() {
+      applyTheme();
+      const due = getDueQuestions();
+      const total = state.questions.length;
+      const mastered = state.questions.filter(q => state.progress[q.id]?.mastered).length;
+      const masterPct = total ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById("statDue").textContent = due.length;
+      document.getElementById("statDaily").textContent = `${state.daily.newDoneIds.length}/${DAILY_NEW_LIMIT}`;
+      document.getElementById("statMaster").textContent = `${masterPct}%`;
+      document.getElementById("reviewCountBadge").textContent = `${due.length}개`;
+
+      const chapters = getChapters();
+      const chSelect = document.getElementById("chapterSelect");
+      const prevCh = chSelect.value;
+      chSelect.innerHTML = chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (chapters.includes(prevCh)) chSelect.value = prevCh;
+
+      const revFilter = document.getElementById("reviewFilter");
+      const prevRev = revFilter.value || "ALL";
+      revFilter.innerHTML = `<option value="ALL">전체 챕터</option>` +
+        chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      revFilter.value = prevRev === "ALL" || chapters.includes(prevRev) ? prevRev : "ALL";
+
+      // 챕터별 표
+      const tbody = document.getElementById("chapterStatsBody");
+      tbody.innerHTML = chapters.map(ch => {
+        const qs = state.questions.filter(q => (q.chapter || "미분류") === ch);
+        let attempts = 0, correct = 0, m = 0;
+        qs.forEach(q => {
+          const p = state.progress[q.id];
+          if (p) {
+            attempts += p.attempts || 0;
+            correct += p.correct || 0;
+            if (p.mastered) m++;
+          }
+        });
+        const acc = attempts ? `${Math.round((correct / attempts) * 100)}%` : "-";
+        return `<tr>
+          <td>${escapeHtml(ch)}</td>
+          <td>${qs.length}개</td>
+          <td>${acc}</td>
+          <td>${m}/${qs.length}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("dataSummary").textContent =
+        `현재 저장된 총 문제: ${total}개 | 챕터 수: ${chapters.length}개 | 마스터: ${mastered}개 | 복습 대기: ${due.length}개`;
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const filter = document.getElementById("reviewFilter").value || "ALL";
+      const due = getDueQuestions().filter(q => filter === "ALL" || (q.chapter || "미분류") === filter);
+      const wrap = document.getElementById("reviewList");
+
+      if (!due.length) {
+        wrap.innerHTML = `<p class="muted" style="margin:0;">현재 복습 대기 중인 오답·물음표(?) 문제가 없습니다.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = due.map(q => {
+        const p = state.progress[q.id];
+        const tag = p.lastResult === "Q" ? `<span class="badge warn">? 모름</span>` : `<span class="badge bad">오답</span>`;
+        return `<div class="review-item">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            ${tag}
+            <span class="badge">${escapeHtml(q.chapter || "미분류")}</span>
+            <span class="badge">${escapeHtml(q.source || "")}</span>
+          </div>
+          <div style="font-weight:600; margin-bottom:6px;">${escapeHtml(q.statement)}</div>
+          <div class="muted">정답: <strong>${escapeHtml(q.answer)}</strong> ${q.explanation ? `| ${escapeHtml(q.explanation)}` : ""}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function startQuiz(questions, modeName) {
+      if (!questions.length) {
+        alert("출제할 문제가 없습니다.");
+        return;
+      }
+      sessionQueue = questions;
+      sessionIndex = 0;
+      currentModeName = modeName;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("quizDock").classList.remove("hidden");
+      showCurrentQuestion();
+    }
+
+    function exitQuiz() {
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("quizDock").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderAll();
+    }
+
+    function showCurrentQuestion() {
+      const q = sessionQueue[sessionIndex];
+      sessionAnswered = false;
+
+      document.getElementById("quizModeLabel").textContent = currentModeName;
+      document.getElementById("quizCounter").textContent = `${sessionIndex + 1} / ${sessionQueue.length}`;
+      const pct = Math.round((sessionIndex / sessionQueue.length) * 100);
+      document.getElementById("quizProgressFill").style.width = `${pct}%`;
+
+      document.getElementById("qChapter").textContent = q.chapter || "미분류";
+      document.getElementById("qSource").textContent = q.source || "출처 없음";
+      const p = state.progress[q.id];
+      const typeBadge = document.getElementById("qTypeBadge");
+      if (p && !p.mastered && p.nextReviewDate <= todayStr()) {
+        typeBadge.classList.remove("hidden");
+        typeBadge.textContent = p.lastResult === "Q" ? "복습(?)" : "복습(오답)";
+      } else {
+        typeBadge.classList.add("hidden");
+      }
+
+      document.getElementById("qStatement").textContent = q.statement;
+      document.getElementById("qFeedback").classList.add("hidden");
+      document.getElementById("answerButtons").classList.remove("hidden");
+      document.getElementById("nextButtonWrap").classList.add("hidden");
+    }
+
+    function handleAnswer(choice) {
+      if (sessionAnswered) return;
+      sessionAnswered = true;
+
+      const q = sessionQueue[sessionIndex];
+      const actual = String(q.answer).trim().toUpperCase();
+      const prev = state.progress[q.id] || {
+        streak: 0, attempts: 0, correct: 0, lastResult: "", nextReviewDate: todayStr(), mastered: false
+      };
+
+      const isNew = prev.attempts === 0;
+      prev.attempts += 1;
+
+      const fb = document.getElementById("qFeedback");
+      const title = document.getElementById("qResultText");
+      const sched = document.getElementById("qNextSchedule");
+      fb.className = "feedback";
+
+      if (choice === "Q") {
+        prev.streak = 0;
+        prev.mastered = false;
+        prev.lastResult = "Q";
+        prev.nextReviewDate = addDaysStr(2);
+        fb.classList.add("warn");
+        title.textContent = `? 모름 처리 (정답: ${actual})`;
+        sched.textContent = "다음 복습: 2일 뒤";
+      } else if (choice === actual) {
+        prev.correct += 1;
+        prev.streak += 1;
+        prev.lastResult = "CORRECT";
+        fb.classList.add("ok");
+        title.textContent = `정답입니다! (${actual})`;
+        if (prev.streak === 1) {
+          prev.nextReviewDate = addDaysStr(3);
+          sched.textContent = "다음 복습: 3일 뒤";
+        } else if (prev.streak === 2) {
+          prev.nextReviewDate = addDaysStr(7);
+          sched.textContent = "다음 복습: 7일 뒤";
+        } else {
+          prev.mastered = true;
+          prev.nextReviewDate = "";
+          sched.textContent = "마스터 완료!";
+        }
+      } else {
+        prev.streak = 0;
+        prev.mastered = false;
+        prev.lastResult = "WRONG";
+        prev.nextReviewDate = addDaysStr(1);
+        fb.classList.add("bad");
+        title.textContent = `오답입니다 (정답: ${actual})`;
+        sched.textContent = "다음 복습: 1일 뒤";
+      }
+
+      state.progress[q.id] = prev;
+      if (isNew && !state.daily.newDoneIds.includes(q.id)) {
+        state.daily.newDoneIds.push(q.id);
+      }
+      saveState();
+
+      document.getElementById("qExplanation").textContent = q.explanation || "등록된 해설이 없습니다.";
+      fb.classList.remove("hidden");
+      document.getElementById("answerButtons").classList.add("hidden");
+      document.getElementById("nextButtonWrap").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (sessionIndex + 1 < sessionQueue.length) {
+        sessionIndex++;
+        showCurrentQuestion();
+      } else {
+        alert(`${currentModeName} 세션(${sessionQueue.length}문제)을 모두 완료했습니다!`);
+        exitQuiz();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 탭 전환
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!document.getElementById("quizView").classList.contains("hidden")) exitQuiz();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["study", "review", "data"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
+        });
+        renderAll();
+      });
+    });
+
+    // 버튼 이벤트
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("btnStartDaily").addEventListener("click", () => {
+      const due = shuffle(getDueQuestions());
+      const dueIds = new Set(due.map(q => q.id));
+      const remainingNew = Math.max(0, DAILY_NEW_LIMIT - state.daily.newDoneIds.length);
+      const unseen = shuffle(state.questions.filter(q => !state.progress[q.id] && !dueIds.has(q.id)));
+      const newPick = unseen.slice(0, remainingNew);
+      const session = [...due, ...newPick];
+      if (!session.length) {
+        alert("오늘 풀 복습 문제와 신규 문제가 모두 없습니다! 챕터별 집중 모드를 이용해보세요.");
+        return;
+      }
+      startQuiz(session, `오늘의 학습 (복습 ${due.length} + 신규 ${newPick.length})`);
+    });
+
+    document.getElementById("btnStartChapter").addEventListener("click", () => {
+      const ch = document.getElementById("chapterSelect").value;
+      const qs = shuffle(state.questions.filter(q => (q.chapter || "미분류") === ch));
+      startQuiz(qs, `챕터 집중: ${ch}`);
+    });
+
+    document.getElementById("btnStartReview").addEventListener("click", () => {
+      startQuiz(shuffle(getDueQuestions()), "오답·물음표(?) 집중 복습");
+    });
+
+    document.getElementById("btnO").addEventListener("click", () => handleAnswer("O"));
+    document.getElementById("btnQ").addEventListener("click", () => handleAnswer("Q"));
+    document.getElementById("btnX").addEventListener("click", () => handleAnswer("X"));
+    document.getElementById("btnNext").addEventListener("click", nextQuestion);
+    document.getElementById("btnExitQuiz").addEventListener("click", exitQuiz);
+    document.getElementById("reviewFilter").addEventListener("change", renderReviewList);
+
+    // 키보드 단축키
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("quizView").classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (!sessionAnswered) {
+        if (key === "o" || e.key === "ArrowLeft") { e.preventDefault(); handleAnswer("O"); }
+        else if (key === "x" || e.key === "ArrowRight") { e.preventDefault(); handleAnswer("X"); }
+        else if (key === "?" || e.key === "ArrowUp") { e.preventDefault(); handleAnswer("Q"); }
+      } else {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); nextQuestion(); }
+      }
+    });
+
+    // JSON 다중 업로드 (병합/덮어쓰기)
+    document.getElementById("jsonUploadInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let added = 0, updated = 0, errors = 0;
+      const map = new Map(state.questions.map(q => [q.id, q]));
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const arr = JSON.parse(text);
+          if (!Array.isArray(arr)) { errors++; continue; }
+          for (const item of arr) {
+            if (!item || !item.id || !item.statement || !item.answer) continue;
+            const normalized = {
+              id: String(item.id),
+              chapter: item.chapter || file.name.replace(/\.json$/i, ""),
+              source: item.source || "",
+              statement: String(item.statement),
+              answer: String(item.answer).trim().toUpperCase(),
+              explanation: item.explanation || ""
+            };
+            if (map.has(normalized.id)) updated++;
+            else added++;
+            map.set(normalized.id, normalized);
+          }
+        } catch {
+          errors++;
+        }
+      }
+
+      state.questions = Array.from(map.values());
+      saveState();
+      renderAll();
+      document.getElementById("uploadStatus").textContent =
+        `완료: 신규 ${added}개 추가, 기존 ${updated}개 덮어쓰기` + (errors ? ` (오류 파일 ${errors}개)` : "");
+      e.target.value = "";
+    });
+
+    // 백업 다운로드
+    document.getElementById("btnExportBackup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kicpa_ox_backup_${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupStatus").textContent = "백업 파일 다운로드가 시작되었습니다.";
+    });
+
+    // 백업 복원
+    document.getElementById("backupImportInput").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed.questions) || !parsed.progress) {
+          throw new Error("invalid");
+        }
+        state = parsed;
+        saveState();
+        renderAll();
+        document.getElementById("backupStatus").textContent =
+          `복원 완료: 총 ${state.questions.length}개 문제 및 학습 기록을 불러왔습니다.`;
+      } catch {
+        document.getElementById("backupStatus").textContent = "유효한 백업 JSON 파일이 아닙니다.";
+      }
+      e.target.value = "";
+    });
+
+    // 초기화
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (!confirm("문제 데이터는 유지하고 학습 기록(오답·마스터·오늘 진행)만 초기화할까요?")) return;
+      state.progress = {};
+      state.daily = { date: todayStr(), newDoneIds: [] };
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      if (!confirm("업로드한 문제와 학습 기록을 모두 삭제하고 초기 상태로 되돌릴까요?")) return;
+      state = defaultState();
+      saveState();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
